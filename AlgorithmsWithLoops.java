@@ -9,8 +9,13 @@ public class AlgorithmsWithLoops
      */
     public static int addOdds(int n)
     {
-        // TODO
-        return 0;
+        int sum = 0;
+
+        for (int i = 1; i <= n; i += 2)
+        {
+            sum += i;
+        }
+        return sum;
     }
 
     /**
@@ -22,8 +27,20 @@ public class AlgorithmsWithLoops
      */
     public static String printSumUpTo(int n)
     {
-        // TODO
-        return "";
+        int sum = 0;
+        String result = "";
+
+        for (int i = 1; i <= n; i++)
+        {
+            sum += i;
+            result += i;
+
+            if (i < n)
+            {
+                result += " + ";
+            }
+        }
+        return result + " = " + sum;
     }
 
     /**
@@ -38,8 +55,15 @@ public class AlgorithmsWithLoops
      */
     public static boolean isPerfectSquare(int n)
     {
-        // TODO
-        return false;
+        long sum = 0;
+        int odd = 1;
+
+        while (sum < n)
+        {
+            sum += odd;
+            odd += 2;
+        }
+        return sum == n;
     }
 
     // =====================================================================
@@ -57,8 +81,16 @@ public class AlgorithmsWithLoops
      */
     public static boolean isPerfect(int number)
     {
-        // TODO
-        return false;
+        int sum = 0;
+
+        for (int i = 1; i < number; i++)
+        {
+            if (number % i == 0)
+            {
+                sum += i;
+            }
+        }
+        return number > 0 && sum == number;
     }
 
     /**
@@ -71,8 +103,16 @@ public class AlgorithmsWithLoops
      */
     public static int fibonacci(int n)
     {
-        // TODO
-        return 0;
+        int a = 0;
+        int b = 1;
+
+        for (int i = 0; i < n; i++)
+        {
+            int next = a + b;
+            a = b;
+            b = next;
+        }
+        return a;
     }
 
     // ---------- Lab U4.9 extra credit - 10 points each ----------
@@ -86,8 +126,15 @@ public class AlgorithmsWithLoops
      */
     public static double heronSqrt(double n)
     {
-        // TODO
-        return 0.0;
+        double guess = n;
+        double previous;
+
+        do {
+            previous = guess;
+            guess = (guess + n /guess) / 2;
+        }
+        while (Math.abs(guess - previous) >= 0.000001);
+        return guess;
     }
 
     /**
